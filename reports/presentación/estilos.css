@@ -384,3 +384,8 @@ html, body {
 .slide.active .stagger > *:nth-child(4) { animation-delay: .24s; }
 .slide.active .stagger > *:nth-child(5) { animation-delay: .32s; }
 .slide.active .stagger > *:nth-child(6) { animation-delay: .40s; }
+
+/* Las líneas de fracción de KaTeX miden ~0.04em. Como la diapositiva (1600×900) se
+   escala para caber en pantalla, en laptops quedaban por debajo de 1 px y algunos
+   navegadores no las dibujaban: N ≈ (zσ/ε)² parecía no tener barra de división. */
+.katex .mfrac .frac-line { border-bottom-width: max(0.06em, 2px) !important; min-height: 2px; }
