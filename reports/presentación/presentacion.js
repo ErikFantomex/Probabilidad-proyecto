@@ -218,7 +218,9 @@
       if (c > 0) roundedBar(ctx, x0 + gap / 2, y, Math.max(1, x1 - x0 - gap), box.b - y, 4);
       ch.hits.push({
         rect: true, x0, x1, ytop: y,
-        html: `X̄ ∈ [${fmt(edges0 + i * bw, 3)}, ${fmt(edges0 + (i + 1) * bw, 3)})<br><b>${fmt(c)}</b> medias (${fmt((100 * c) / M, 1)} %)`,
+        // Densidad = proporción ÷ ancho de la barra: así el área total del histograma es 1 y se compara con la curva normal.
+        html: `X̄ ∈ [${fmt(edges0 + i * bw, 3)}, ${fmt(edges0 + (i + 1) * bw, 3)})<br><b>${fmt(c)}</b> medias (${fmt((100 * c) / M, 1)} %)` +
+              `<br>densidad = ${fmt((100 * c) / M, 1)} % ÷ ${fmt(bw, 3)} = <b>${fmt(dens[i], 2)}</b>`,
       });
     });
     ctx.strokeStyle = C.rust; ctx.lineWidth = 3; ctx.beginPath();

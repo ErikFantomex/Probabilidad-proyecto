@@ -121,7 +121,7 @@
     <header class="slide-head"><h2>Limitaciones del algoritmo</h2></header>
     <div class="slide-body">
       <div class="limits stagger">
-        <div class="limit card"><div class="ic">√</div><h3>Convergencia lenta</h3><p>El error baja como \(1/\sqrt N\): cada dígito extra de precisión cuesta 100 veces más simulaciones.</p></div>
+        <div class="limit card"><div class="ic">\(\sqrt{N}\)</div><h3>Convergencia lenta</h3><p>El error baja como \(1/\sqrt N\): cada dígito extra de precisión cuesta 100 veces más simulaciones.</p></div>
         <div class="limit card"><div class="ic">σ²</div><h3>Depende de la varianza</h3><p>Si \(g(X)\) varía mucho, el error es grande; se necesitan técnicas de reducción de varianza.</p></div>
         <div class="limit card"><div class="ic">ε</div><h3>Eventos raros</h3><p>Para estimar probabilidades muy pequeñas casi ninguna simulación “acierta” y el error relativo explota.</p></div>
         <div class="limit card"><div class="ic">U</div><h3>Calidad del generador</h3><p>Los números son <i>pseudo</i>aleatorios: un mal generador introduce correlaciones y sesgo.</p></div>
@@ -133,7 +133,7 @@
 
   <!-- 7 · Error σ/√N en acción -->
   <section class="slide s-conv" data-title="El error en acción">
-    <header class="slide-head"><h2>El error σ/√N en acción</h2></header>
+    <header class="slide-head"><h2>El error \(\sigma/\sqrt{N}\) en acción</h2></header>
     <p class="lead">Estimamos \(\pi\) muchas veces con distintos \(N\). En escala log–log el error cae con pendiente \(-\tfrac12\).</p>
     <div class="demo card">
       <div class="demo-top">

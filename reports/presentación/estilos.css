@@ -243,6 +243,10 @@ html, body {
   display: grid; place-items: center;
   font: 700 30px var(--font-title); margin-bottom: 16px;
 }
+/* El √ se dibuja con KaTeX: Alegreya Sans no trae ese carácter y cada equipo
+   lo sustituía con otra fuente (en algunos quedaba desfasado hacia abajo). */
+.limit .ic .katex { font-size: .95em; }
+.slide-head h2 .katex { font-size: .92em; }
 .limit h3 { font: 600 27px var(--font-body); margin-bottom: 10px; }
 .limit p { font-size: 20px; line-height: 1.42; color: var(--ink-soft); }
 
