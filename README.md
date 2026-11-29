@@ -14,6 +14,46 @@ Abre <http://localhost:8501>. Para detenerla: `docker compose down`.
 
 El Dockerfile instala las dependencias, descarga [UFC Data v0.1.1](https://github.com/nlbair/ufc-data) desde un commit fijo, comprueba su SHA-256 y genera los historiales, informes y modelo dentro de la imagen. La construcción requiere acceso a Internet y puede tardar varios minutos. El contenedor ejecuta Streamlit como usuario sin privilegios y publica el puerto 8501.
 
+## Aplicación de MLOps
+
+El proyecto trata el modelo como parte de un sistema reproducible y mantenible, no como una libreta aislada. Las etapas del ciclo MLOps se implementan mediante scripts versionados, generación automática de artefactos y una interfaz contenida:
+
+| Etapa MLOps | Aplicación en este proyecto | Evidencia |
+|---|---|---|
+| Gestión y validación de datos | Descarga una versión fija de UFC Data, verifica su SHA-256 y rechaza archivos modificados. Construye el dataset histórico con comprobaciones temporales y elimina IDs duplicados. | [`download_mma_data.py`](download_mma_data.py), [`mma_pipeline.py`](mma_pipeline.py), `data/processed/pre_fight_bouts.csv` |
+| Procesamiento y versionado | Genera las variables previas al combate, perfiles de peleadores y cruces de estilos sin utilizar resultados futuros ni peleas del mismo día. | [Pruebas de fuga temporal](tests/test_pipeline.py), `data/processed/` |
+| Desarrollo y selección del modelo | Compara regresión logística e HistGradientBoosting, selecciona por pérdida logarítmica en validación 2023-2024 y reserva las peleas 2025-2026 para prueba. | [`mma_pipeline.py`](mma_pipeline.py), [`reports/metrics.json`](reports/metrics.json), [`reports/analysis.md`](reports/analysis.md) |
+| Validación continua | Evalúa cada ventana con entrenamiento creciente y prueba posterior. No usa KFold aleatorio ni permite que el periodo de evaluación seleccione hiperparámetros. | [`cross_validate.py`](cross_validate.py), [`reports/cross_validation.csv`](reports/cross_validation.csv) |
+| Empaquetado y despliegue local | Docker descarga y verifica los datos, construye los artefactos y genera el modelo durante la imagen. Compose inicia el servicio Streamlit con reinicio automático. | [`Dockerfile`](Dockerfile), [`compose.yaml`](compose.yaml), [`app.py`](app.py) |
+| Monitoreo y mantenimiento | Se conservan auditoría, fechas, métricas por ventana, calibración y muestras desagregadas. El flujo permite comparar la actualización con un periodo histórico antes de adoptar cambios. | [`reports/cross_validation.csv`](reports/cross_validation.csv), [`reports/cross_validation_style.csv`](reports/cross_validation_style.csv), [`reports/cross_validation_specialist.csv`](reports/cross_validation_specialist.csv) |
+
+### Automatización reproducible
+
+El pipeline completo puede reproducirse con los siguientes comandos desde la raíz del repositorio:
+
+```powershell
+python download_mma_data.py
+python mma_pipeline.py
+python cross_validate.py
+python -m unittest discover -s tests -v
+docker compose up --build -d
+```
+
+Docker encapsula estas dependencias y reconstruye los datos procesados, los informes y el modelo dentro de la imagen. Por este motivo, el contenedor no depende de que esos artefactos hayan sido entregados previamente al entorno local.
+
+### Monitoreo y retraining
+
+El mantenimiento previsto se basa en las siguientes señales observables:
+
+- Comparar pérdida logarítmica, Brier, exactitud y AUC por ventanas temporales y por agrupaciones de estilo.
+- Revisar la calibración de las probabilidades y la diferencia entre el modelo y las cuotas iniciales.
+- Verificar que las variables sigan usando exclusivamente datos previos al combate y que no haya filas fuera de orden temporal.
+- Examinar cambios por división, año y cruce de estilos, conservando el número de peleas y los intervalos de confianza.
+- Descargar nuevos eventos, fijar las predicciones antes de conocer sus resultados y reservar otra ventana temporal como prueba independiente.
+- Regenerar el modelo con `python mma_pipeline.py` después de registrar y comparar una modificación. Una mejora en validación no debe cambiarse sin conservar su métrica, fecha, commit y CSV correspondiente.
+
+El proyecto no actualiza datos ni reentrena automáticamente mientras está ejecutándose. Esta decisión mantiene visibles las fuentes, fechas y resultados usados en cada versión. Para una nueva publicación del modelo se recomienda repetir las pruebas, revisar el SHA-256 de los datos, reconstruir la imagen Docker y conservar el modelo generado como artefacto asociado al commit.
+
 ## Ejecución local en Windows
 
 ```powershell
