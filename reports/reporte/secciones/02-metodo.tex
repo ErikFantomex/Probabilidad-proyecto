@@ -1,0 +1,46 @@
+\section{El método de Monte Carlo}\label{sec:metodo}
+
+\subsection{Planteamiento}
+
+Sea $X$ una variable aleatoria (posiblemente un vector) con densidad $f$, y sea $g$ una función tal que queremos conocer
+\begin{equation}\label{eq:theta}
+  \theta=\E[g(X)]=\int g(x)\,f(x)\,dx .
+\end{equation}
+Si podemos generar $X_1,\dots,X_N$ independientes con la misma distribución que $X$, el estimador de Monte Carlo es el promedio muestral
+\begin{equation}\label{eq:estimador}
+  \thetahat=\frac1N\sum_{i=1}^{N} g(X_i).
+\end{equation}
+Las probabilidades son un caso particular: si $g=\1_A$ es la indicadora de un evento, $\E[\1_A(X)]=P(A)$, y $\thetahat$ es la proporción de simulaciones en las que ocurre $A$.
+
+\textbf{Ejemplo guía: estimar $\pi$.} Sea $(U,V)$ uniforme en el cuadrado $[-1,1]^2$ y sea $g(U,V)=\1\{U^2+V^2\le1\}$. Como el círculo unitario ocupa una fracción $\pi/4$ del área del cuadrado, $\E[g]=\pi/4$, y por lo tanto $\hat\pi_N=4\cdot(\#\text{puntos dentro})/N$. Así, la pregunta ``¿cuánto vale $\pi$?'' se convierte en ``¿qué fracción de puntos al azar cae dentro del círculo?'', que sí podemos simular.
+
+\subsection{Propiedades estadísticas del estimador}
+
+Supongamos que $\sigma^2=\Var(g(X))<\infty$. El estimador \eqref{eq:estimador} cumple:
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+  \item \textbf{Insesgamiento.} Por linealidad de la esperanza, $\E[\thetahat]=\theta$: en promedio acierta, sin inclinarse hacia arriba ni hacia abajo.
+  \item \textbf{Consistencia.} Por la Ley Fuerte de los Grandes Números, $\thetahat\to\theta$ casi seguramente cuando $N\to\infty$.
+  \item \textbf{Normalidad asintótica.} Como $\Var(\thetahat)=\sigma^2/N$, el Teorema del Límite Central (TLC) da
+  \begin{equation}\label{eq:tlc}
+    Z_N=\frac{\thetahat-\theta}{\sigma/\sqrt N}\;\xrightarrow[N\to\infty]{d}\;\mathcal N(0,1),
+  \end{equation}
+  sin importar la forma de la distribución de $g(X)$. Las figuras~\ref{fig:tlc}(a)--(b) lo ilustran con una distribución exponencial, que es muy asimétrica. Con $n=30$, la distribución de 5,000 medias simuladas ya es prácticamente normal, y su desviación observada (0.1827) coincide con la teórica $\sigma/\sqrt n=0.1826$.
+  \item \textbf{Tasa de convergencia.} El error típico es $\sigma/\sqrt N=O(N^{-1/2})$. Reducir el error 10 veces exige 100 veces más simulaciones. Esa tasa no depende de la dimensión de $X$, a diferencia de las reglas de cuadratura deterministas, cuyo error empeora rápidamente con la dimensión \parencite{robert2004,owen2013}. En escala log--log, el error de estimar $\pi$ cae con pendiente $-\tfrac12$ (figura~\ref{fig:tlc}c).
+  \item \textbf{Intervalos de confianza.} Al sustituir $\sigma$ por la desviación muestral $\hat\sigma$ (lo cual es válido asintóticamente por el teorema de Slutsky; \cite{casella2002}), se obtiene el intervalo $\thetahat\pm z_{\alpha/2}\,\hat\sigma/\sqrt N$. Así, el resultado no es un número aislado sino un rango con confianza $1-\alpha$ (con $z_{0.025}=1.96$ para el 95\,\%).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_tlc_error.pdf}
+  \caption{(a)--(b) Histograma de 5,000 medias de $n$ variables Exponencial(1) y la densidad $\mathcal N(1,1/n)$ que predice el TLC. (c) Error absoluto de 30 estimaciones independientes de $\pi$ para cada $N$; la recta es $\sigma/\sqrt N$, con $\sigma=4\sqrt{\tfrac\pi4(1-\tfrac\pi4)}\approx1.642$.}
+  \label{fig:tlc}
+\end{figure}
+
+\subsection{Componentes de un algoritmo de Monte Carlo}
+
+Todo algoritmo de Monte Carlo tiene cinco componentes, que ilustramos con el ejemplo de $\pi$:
+(1)~\textbf{definir el modelo probabilístico}, es decir, escribir la cantidad buscada como el valor esperado de algo simulable ($\pi/4=\E[\1\{U^2+V^2\le1\}]$);
+(2)~\textbf{generar números pseudoaleatorios} uniformes en $(0,1)$ con una \emph{semilla} fija, para que cualquiera pueda reproducir el resultado;
+(3)~\textbf{simular el experimento $N$ veces}, en este caso lanzando $N$ puntos al cuadrado;
+(4)~\textbf{agregar los resultados}, aquí con $\hat\pi_N=4\cdot\#\text{dentro}/N$; y
+(5)~\textbf{evaluar la incertidumbre}, reportando el resultado con su margen de error, por ejemplo $\hat\pi=3.15\pm0.10$.

@@ -1,0 +1,13 @@
+# Archivos auxiliares de LaTeX (main.pdf sí se conserva como entregable)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.bcf
+*.run.xml
+build.txt

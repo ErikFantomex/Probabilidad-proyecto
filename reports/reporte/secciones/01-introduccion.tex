@@ -1,0 +1,7 @@
+\section{Introducción}
+
+Muchas preguntas de probabilidad y de ciencia de datos se reducen a calcular un valor esperado: una probabilidad, una integral, un riesgo o la distribución de un estadístico. Con frecuencia ese valor no tiene forma cerrada, o la tiene pero es impráctica. El método de Monte Carlo, formalizado por \textcite{metropolis1949}, responde con una idea casi de sentido común: \emph{si un problema es difícil de resolver analíticamente, se simula miles de veces y se estudian estadísticamente los resultados}.
+
+La receta tiene tres pasos: simular el experimento aleatorio muchas veces, promediar los resultados y medir el error. El tercero distingue a Monte Carlo de una heurística. Una simulación siempre da un número aproximado, pero la probabilidad permite decir \emph{qué tan lejos} puede estar del valor real y \emph{con qué frecuencia}. A eso le llamamos \textbf{control probabilístico del error}.
+
+Este reporte acompaña una presentación interactiva. Expone los fundamentos del estimador (sección~\ref{sec:metodo}), muestra con experimentos reproducibles cómo se controla el error (sección~\ref{sec:control}) y aplica el método a una pregunta real: ¿las cuotas de apertura describen bien la probabilidad de que gane el favorito en la UFC? (sección~\ref{sec:ufc}).
