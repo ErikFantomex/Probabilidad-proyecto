@@ -1,0 +1,57 @@
+\section{Aplicación: ¿aciertan las cuotas de la UFC?}\label{sec:ufc}
+
+\subsection{Motivación y datos}
+
+Cada pelea ocurre una sola vez. Si el favorito pierde, un solo resultado no permite distinguir entre una cuota mal puesta y la mala suerte. Monte Carlo resuelve el problema repitiendo la pelea en la computadora.
+
+Usamos la base \emph{UFC Data} v0.1.1 \parencite{bair2026}, con 6,376 peleas decisivas de la UFC (del 16 de febrero de 2013 al 10 de octubre de 2026) que tienen cuota de apertura. La cuota se convierte en probabilidad implícita \emph{sin margen}, es decir, normalizada para que las probabilidades de ambos peleadores sumen 1. Se excluyen las peleas con cuota exactamente de 50\,\%. Llamamos favorito al peleador con probabilidad $p>0.5$.
+
+\textbf{Modelo del azar.} En cada simulación de una pelea se sortea $u\sim\mathrm{Unif}(0,1)$. Si $u<p$ gana el favorito, y en otro caso hay \emph{sorpresa}. Es una ``moneda cargada'' con probabilidad $p$.
+
+\subsection{Una pelea, muchas veces}
+
+En Steveson vs.\ Sharaf, el mercado daba a Gable Steveson $p=0.904$, y en la realidad ganó Sean Sharaf. Al repetir la pelea 100,000 veces, la sorpresa ocurre en el 9.65\,\% de los casos, con un error estándar Monte Carlo $\sqrt{\hat p(1-\hat p)/N}=0.09$\,\%, en línea con el 9.6\,\% teórico. Aproximadamente una de cada diez peleas así termina en sorpresa: el resultado fue raro, pero no extraordinario. Un solo caso no dice nada sobre la calidad de las cuotas. Para evaluarlas hay que mirar muchas peleas a la vez.
+
+\subsection{Prueba de calibración por simulación}
+
+\textbf{Hipótesis nula ($H_0$):} las cuotas aciertan, es decir, cada favorito $j$ gana con su probabilidad implícita $p_j$, de forma independiente. El estadístico es el número de victorias de favoritos, $W=\sum_j Y_j$ con $Y_j\sim\mathrm{Bernoulli}(p_j)$. Bajo $H_0$, $W$ sigue una distribución Poisson-binomial, que no tiene una forma cómoda. En lugar de calcularla, la simulamos. Cada repetición vuelve a jugar \emph{todas} las peleas del grupo, cada una con su propia moneda cargada, y produce una \textbf{historia alternativa} de la UFC. Con $B=20{,}000$ historias (semilla 42), el rango del 95\,\% es el intervalo entre los percentiles 2.5 y 97.5 de las $W^*_b$ simuladas. El valor $p$ bilateral, con la corrección $+1$ de \textcite{north2002}, es
+\begin{equation}\label{eq:pval}
+  p=\min\!\Big\{1,\;2\min\Big(\tfrac{1+\#\{W^*_b\le w\}}{B+1},\;\tfrac{1+\#\{W^*_b\ge w\}}{B+1}\Big)\Big\},
+\end{equation}
+donde $w$ es el número observado de victorias. La prueba se aplica por grupos según la probabilidad del favorito y al total.
+
+\subsection{Resultados}
+
+\begin{table}[h]
+  \centering\small
+  \caption{Victorias de favoritos observadas frente a lo esperado si las cuotas de apertura estuvieran calibradas (20,000 historias simuladas por grupo).}
+  \label{tab:ufc}
+  \begin{tabular}{lrcrrcr}
+    \toprule
+    Prob.\ del favorito & Peleas & Prob.\ media & Observadas & Esperadas & Rango 95\,\% & Valor $p$ \\
+    \midrule
+    50--60\,\%   & 2,191 & 55.9\,\% & 1,215 (55.5\,\%) & 1,224 & 1,179--1,269 & 0.6967 \\
+    60--70\,\%   & 2,724 & 64.7\,\% & 1,768 (64.9\,\%) & 1,763 & 1,714--1,812 & 0.8481 \\
+    70--80\,\%   & 1,234 & 74.0\,\% & \textbf{990 (80.2\,\%)} & 913 & 883--943 & \textbf{0.0002} \\
+    80\,\% o más & 227   & 83.6\,\% & 203 (89.4\,\%)   & 190   & 178--200     & 0.0184 \\
+    \midrule
+    Todas        & 6,376 & 64.1\,\% & 4,176 (65.5\,\%) & 4,090 & 4,015--4,165 & 0.0251 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_ufc.pdf}
+  \caption{(a) Distribución simulada, bajo $H_0$, de las victorias de favoritos en el grupo 70--80\,\%; la realidad (990) queda fuera de casi todas las historias. (b) Para cada grupo, rango del 95\,\% bajo $H_0$ (caja), valor esperado (línea) y tasa observada (punto), con el número de peleas entre paréntesis.}
+  \label{fig:ufc}
+\end{figure}
+
+La tabla~\ref{tab:ufc} y la figura~\ref{fig:ufc} resumen los resultados.
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Peleas parejas (50--70\,\%, 4,915 peleas, 77\,\% de la muestra).} Lo observado cae en el centro del rango simulado ($p=0.70$ y $p=0.85$). Los datos son compatibles con un mercado bien calibrado.
+  \item \textbf{Favoritos claros (70--80\,\%).} Ganaron 990 veces, frente a las 913 esperadas, cuando lo normal bajo $H_0$ sería entre 883 y 943. Ninguna de las 20,000 historias simuladas llegó a 990, así que el valor $p=0.0002$ es el mínimo que permite \eqref{eq:pval} con $B=20{,}000$ y debe leerse como una cota superior. El mercado les asignaba en promedio 74.0\,\%, pero ganaron el 80.2\,\%.
+  \item \textbf{Favoritos fuertes ($\ge80$\,\%).} Ganaron 203 veces frente a 190 esperadas ($p=0.018$), en la misma dirección. Este grupo tiene pocas peleas (227).
+\end{itemize}
+
+\textbf{Verificación analítica.} La media y la varianza de la Poisson-binomial son $\sum_j p_j$ y $\sum_j p_j(1-p_j)$. En el grupo 70--80\,\%, eso da $913.3\pm15.4$ y un rango normal aproximado de 883--943, idéntico al simulado. El valor observado está a $z=(990-913.3)/15.4\approx5.0$ desviaciones estándar.

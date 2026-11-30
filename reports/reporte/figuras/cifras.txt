@@ -1,0 +1,26 @@
+N(eps=0.01) pi sigma=1.6422: {90: 72967, 95: 103599, 99: 178924}
+N(eps=0.01) dados sigma=0.2764: {90: 2067, 95: 2935, 99: 5069}
+N(eps=0.01) Steveson sigma=0.2946: {90: 2349, 95: 3334, 99: 5758}
+N(eps=0.01) peor caso sigma=0.5000: {90: 6765, 95: 9604, 99: 16587}
+N pi eps=0.001 95%: 10359898
+N pi eps=0.005 95%: 414396
+TLC exponencial n=1: de observada 0.9860, teórica 1.0000
+TLC exponencial n=30: de observada 0.1827, teórica 0.1826
+pi N=1000: 3.1360 ± 0.1020
+pi N=100000: 3.1461 ± 0.0102
+Cobertura figura (N=1000, 100 intervalos): 95
+Cobertura N=100 conf=90: 0.8849
+Cobertura N=100 conf=95: 0.9427
+Cobertura N=100 conf=99: 0.9866
+Cobertura N=1000 conf=90: 0.8936
+Cobertura N=1000 conf=95: 0.9492
+Cobertura N=1000 conf=99: 0.9885
+Cobertura N=10000 conf=90: 0.8987
+Cobertura N=10000 conf=95: 0.9504
+Cobertura N=10000 conf=99: 0.9900
+UFC: 6376 peleas, 2013-02-16 a 2026-10-10
+50–60 %: n=2191 obs=1215 media=1224.4 de=23.20 rango normal=1179-1270 z=-0.41
+60–70 %: n=2724 obs=1768 media=1762.8 de=24.90 rango normal=1714-1812 z=0.21
+70–80 %: n=1234 obs=990 media=913.3 de=15.38 rango normal=883-943 z=4.99
+80 % o más: n=227 obs=203 media=189.9 de=5.56 rango normal=179-201 z=2.37
+Todas: n=6376 obs=4176 media=4090.4 de=37.76 rango normal=4016-4164 z=2.27

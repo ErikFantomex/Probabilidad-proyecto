@@ -1,0 +1,78 @@
+% =====================================================================
+%  Método de Monte Carlo y control probabilístico del error
+%  Compilar:  latexmk main.tex      (usa pdflatex + biber, ver .latexmkrc)
+% =====================================================================
+\documentclass[10pt,letterpaper]{article}
+
+% --- Idioma y tipografía ---------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Página ----------------------------------------------------------
+\usepackage[letterpaper,margin=2cm,includefoot]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Monte Carlo y control probabilístico del error}
+\fancyhead[R]{\small\itshape Probabilidad · MCD 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{13pt}
+
+% --- Matemáticas, tablas y figuras -----------------------------------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{azul}{HTML}{2f6690}
+\definecolor{oxido}{HTML}{b23a17}
+
+% --- Bibliografía y enlaces ------------------------------------------
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,uniquename=false,
+            giveninits=true,doi=true,url=false,isbn=false]{biblatex}
+\addbibresource{referencias.bib}
+\setlength{\bibitemsep}{1.5pt}
+\renewcommand*{\bibfont}{\footnotesize}
+\usepackage[colorlinks=true,linkcolor=azul,citecolor=azul,urlcolor=azul]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{azul}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+
+% --- Macros ----------------------------------------------------------
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\thetahat}{\hat\theta_N}
+\newcommand{\1}{\mathbf{1}}
+
+% --- Título ----------------------------------------------------------
+\title{\vspace{-1.2cm}\textbf{Método de Monte Carlo y control probabilístico del error}\\[2pt]
+  \large Fundamentos, experimentos y una prueba de calibración con cuotas de la UFC}
+\author{Carlos Sotomayor \and Horacio Araiza}
+\date{\vspace{-0.6em}\small Probabilidad · Matemáticas para ciencia de datos · Noviembre de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\input{secciones/00-resumen}
+\input{secciones/01-introduccion}
+\input{secciones/02-metodo}
+\input{secciones/03-control-error}
+\input{secciones/04-aplicacion-ufc}
+\input{secciones/05-conclusiones}
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}
