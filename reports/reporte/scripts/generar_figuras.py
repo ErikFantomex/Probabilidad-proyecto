@@ -105,7 +105,7 @@ def figura_tlc_error(rng):
 # Figura 2 · Estimación de π: trayectoria con IC y cobertura
 # ---------------------------------------------------------------------------
 def figura_pi(rng):
-    fig, axes = plt.subplots(1, 2, figsize=(TEXTWIDTH, 2.05), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(TEXTWIDTH, 2.05), gridspec_kw={"width_ratios": [1.6, 1]})
 
     ax = axes[0]
     N = 100_000
@@ -127,22 +127,28 @@ def figura_pi(rng):
     for k in (1_000, 100_000):
         nota(f"pi N={k}: {est[k - 1]:.4f} ± {hw[k - 1]:.4f}")
 
+    # (b) Los primeros 1,000 puntos de la misma simulación de (a): dentro y fuera del círculo.
     ax = axes[1]
-    N, R = 1000, 100
-    k = rng.binomial(N, P_PI, size=R)
-    p = k / N
-    est, hw = 4 * p, 1.96 * 4 * np.sqrt(p * (1 - p) / N)
-    hit = (est - hw <= np.pi) & (np.pi <= est + hw)
-    for i in range(R):
-        c = BLUE if hit[i] else RUST
-        ax.plot([est[i] - hw[i], est[i] + hw[i]], [i, i], color=c, lw=.9 if hit[i] else 1.6)
-        ax.plot(est[i], i, "o", ms=1.4 if hit[i] else 2.2, color=c)
-    ax.axvline(np.pi, color=INK, lw=1)
-    ax.set_yticks([]); ax.spines["left"].set_visible(False)
-    ax.set_xlabel(r"intervalo $\hat\pi\pm1.96\,\hat\sigma/\sqrt{N}$, $N=1000$")
-    ax.set_title(f"{hit.sum()} de {R} atrapan a $\\pi$", fontsize=8, color=INK_SOFT, loc="right")
+    k = 1000
+    d = dentro[:k].astype(bool)
+    ax.scatter(u[:k][d], v[:k][d], s=2.2, color=BLUE, lw=0, label=f"dentro ({d.sum()})")
+    ax.scatter(u[:k][~d], v[:k][~d], s=2.2, color=RUST, lw=0, label=f"fuera ({(~d).sum()})")
+    t = np.linspace(0, 2 * np.pi, 400)
+    ax.plot(np.cos(t), np.sin(t), color=INK, lw=.9)
+    ax.plot([-1, 1, 1, -1, -1], [-1, -1, 1, 1, -1], color=INK_SOFT, lw=.7)
+    ax.set_aspect("equal"); ax.set_xlim(-1.02, 1.02); ax.set_ylim(-1.02, 1.02)
+    ax.axis("off")
+    ax.text(1.08, .5, f"$N={k}$\n{d.sum()} dentro\n{(~d).sum()} fuera\n\n"
+            f"$\\hat\\pi={est[k - 1]:.3f}$\n$\\;\\;\\pm\\,{hw[k - 1]:.3f}$",
+            transform=ax.transAxes, va="center", ha="left", fontsize=8, color=INK, linespacing=1.4)
     panel(ax, "b")
-    nota(f"Cobertura figura (N=1000, 100 intervalos): {hit.sum()}")
+    nota(f"Círculo (b): {d.sum()} de {k} dentro, pi = {est[k - 1]:.4f} ± {hw[k - 1]:.4f}")
+
+    # Una tanda de 100 intervalos con N=1000 (se cita en el texto; mantiene la secuencia aleatoria).
+    N, R = 1000, 100
+    p = rng.binomial(N, P_PI, size=R) / N
+    hw = 1.96 * 4 * np.sqrt(p * (1 - p) / N)
+    nota(f"Cobertura en una tanda (N=1000, 100 intervalos): {np.sum(np.abs(4 * p - np.pi) <= hw)}")
     fig.tight_layout(w_pad=1.5)
     fig.savefig(FIG / "fig_pi.pdf")
     plt.close(fig)
