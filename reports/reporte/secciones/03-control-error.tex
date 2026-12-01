@@ -28,18 +28,18 @@ La fórmula tiene consecuencias directas. Pedir el doble de precisión cuesta 4 
 
 \subsection{Con $N$ fijo: el resultado con su margen de error}
 
-La relación también se usa en sentido inverso. Con $N$ fijo, se reporta $\thetahat\pm z_{\alpha/2}\hat\sigma/\sqrt N$. En la presentación, una corrida con $N=1000$ dio $\hat\pi=3.1520\pm0.1013$: con 95\,\% de confianza, $\pi$ está entre 3.05 y 3.25. La figura~\ref{fig:pi}(a) muestra una trayectoria completa. La estimación oscila al principio y la banda de confianza se angosta como $1/\sqrt N$, hasta llegar a $\hat\pi=3.1461\pm0.0102$ con $N=100{,}000$.
+La relación también se usa en sentido inverso. Con $N$ fijo, se reporta $\thetahat\pm z_{\alpha/2}\hat\sigma/\sqrt N$. En la figura~\ref{fig:pi}(b), de 1,000 puntos, 784 caen dentro del círculo, así que $\hat\pi=4\cdot784/1000=3.136\pm0.102$: con 95\,\% de confianza, $\pi$ está entre 3.03 y 3.24. La figura~\ref{fig:pi}(a) sigue la misma simulación hasta $N=100{,}000$. La estimación oscila al principio y la banda de confianza se angosta como $1/\sqrt N$, hasta llegar a $\hat\pi=3.1461\pm0.0102$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_pi.pdf}
-  \caption{(a) Estimación acumulada $\hat\pi_N$ con su intervalo de confianza del 95\,\%. (b) Cien experimentos independientes con $N=1000$ puntos cada uno: en azul los intervalos que contienen a $\pi$ y en naranja los que fallan.}
+  \caption{(a) Estimación acumulada $\hat\pi_N$ con su intervalo de confianza del 95\,\%. (b) Los primeros 1,000 puntos de la misma simulación, uniformes en el cuadrado $[-1,1]^2$: en azul los que caen dentro del círculo unitario y en naranja los que caen fuera.}
   \label{fig:pi}
 \end{figure}
 
 \subsection{¿El intervalo cumple lo que promete? Cobertura}
 
-``95\,\% de confianza'' no significa que $\pi$ tenga 95\,\% de probabilidad de estar en \emph{un} intervalo dado. Significa que el \emph{procedimiento} atrapa al valor real en el 95\,\% de las repeticiones. Esto también se verifica con Monte Carlo. Repetimos el experimento de $\pi$ y contamos cuántos intervalos contienen al valor verdadero. En la figura~\ref{fig:pi}(b), 95 de 100 intervalos lo contienen. Con 100,000 repeticiones, la cobertura empírica del intervalo del 95\,\% es 94.3\,\% con $N=100$, 94.9\,\% con $N=1000$ y 95.0\,\% con $N=10{,}000$. Los niveles de 90\,\% y 99\,\% se comportan igual (89.4\,\% y 98.9\,\% con $N=1000$). La ligera subcobertura con $N$ pequeño refleja que la aproximación normal \eqref{eq:tlc} es asintótica.
+``95\,\% de confianza'' no significa que $\pi$ tenga 95\,\% de probabilidad de estar en \emph{un} intervalo dado. Significa que el \emph{procedimiento} atrapa al valor real en el 95\,\% de las repeticiones. Esto también se verifica con Monte Carlo: en una tanda de 100 experimentos de $\pi$ con $N=1000$, 95 intervalos contienen al valor verdadero. Con 100,000 repeticiones, la cobertura empírica del intervalo del 95\,\% es 94.3\,\% con $N=100$, 94.9\,\% con $N=1000$ y 95.0\,\% con $N=10{,}000$. Los niveles de 90\,\% y 99\,\% se comportan igual (89.4\,\% y 98.9\,\% con $N=1000$). La ligera subcobertura con $N$ pequeño refleja que la aproximación normal \eqref{eq:tlc} es asintótica.
 
 \subsection{Analítico frente a simulación}
 

@@ -8,7 +8,8 @@ TLC exponencial n=1: de observada 0.9860, teórica 1.0000
 TLC exponencial n=30: de observada 0.1827, teórica 0.1826
 pi N=1000: 3.1360 ± 0.1020
 pi N=100000: 3.1461 ± 0.0102
-Cobertura figura (N=1000, 100 intervalos): 95
+Círculo (b): 784 de 1000 dentro, pi = 3.1360 ± 0.1020
+Cobertura en una tanda (N=1000, 100 intervalos): 95
 Cobertura N=100 conf=90: 0.8849
 Cobertura N=100 conf=95: 0.9427
 Cobertura N=100 conf=99: 0.9866

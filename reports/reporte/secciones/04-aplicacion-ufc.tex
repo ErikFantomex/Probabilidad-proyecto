@@ -1,12 +1,10 @@
-\section{Aplicación: ¿aciertan las cuotas de la UFC?}\label{sec:ufc}
+\section{Caso de estudio: Peleas de la UFC y predicciones del mercado}\label{sec:ufc}
 
 \subsection{Motivación y datos}
 
 Cada pelea ocurre una sola vez. Si el favorito pierde, un solo resultado no permite distinguir entre una cuota mal puesta y la mala suerte. Monte Carlo resuelve el problema repitiendo la pelea en la computadora.
 
-Usamos la base \emph{UFC Data} v0.1.1 \parencite{bair2026}, con 6,376 peleas decisivas de la UFC (del 16 de febrero de 2013 al 10 de octubre de 2026) que tienen cuota de apertura. La cuota se convierte en probabilidad implícita \emph{sin margen}, es decir, normalizada para que las probabilidades de ambos peleadores sumen 1. Se excluyen las peleas con cuota exactamente de 50\,\%. Llamamos favorito al peleador con probabilidad $p>0.5$.
-
-\textbf{Modelo del azar.} En cada simulación de una pelea se sortea $u\sim\mathrm{Unif}(0,1)$. Si $u<p$ gana el favorito, y en otro caso hay \emph{sorpresa}. Es una ``moneda cargada'' con probabilidad $p$.
+Usamos la base \emph{UFC Data} v0.1.1 \parencite{bair2026}, con 6,376 peleas decisivas de la UFC (del 16 de febrero de 2013 al 10 de octubre de 2026) que tienen cuota de apertura. La cuota se convierte en probabilidad implícita \emph{sin margen}, es decir, normalizada para que las probabilidades de ambos peleadores sumen 1. Se excluyen las peleas con cuota exactamente de 50\,\%. Llamamos favorito al peleador con probabilidad $p>0.5$. En cada simulación de una pelea se sortea $u\sim\mathrm{Unif}(0,1)$. Si $u<p$ gana el favorito, y en otro caso hay \emph{sorpresa}. Es una ``moneda cargada'' con probabilidad $p$.
 
 \subsection{Una pelea, muchas veces}
 
