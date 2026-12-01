@@ -1,8 +1,51 @@
 # MMA Probabilidad
 
+Proyecto de Probabilidad (Matemáticas para ciencia de datos, 2026) hecho por  Carlos Sotomayor y Horacio Araiza. Explica el **método de Monte Carlo** y el **control probabilístico del error**: por qué el error cae como $\sigma/\sqrt N$, cuántas simulaciones se necesitan y qué garantiza un intervalo de confianza. Después lo aplica a datos reales de la UFC para responder si las cuotas de apertura aciertan con los favoritos. Para eso simula miles de historias alternativas en las que el mercado está bien calibrado. El repositorio también contiene la aplicación Streamlit y el pipeline del modelo predictivo de los que salen los datos del caso de estudio.
+
+## Entregables
+
+| Entregable | PDF | Fuente |
+|---|---|---|
+| Reporte escrito (artículo de 5 páginas) | [`reports/entregables/paper-escrito.pdf`](reports/entregables/paper-escrito.pdf) | LaTeX en [`reports/reporte/`](reports/reporte/) |
+| Presentación | [`reports/entregables/presentacion-monte-carlo.pdf`](reports/entregables/presentacion-monte-carlo.pdf) | HTML en [`reports/presentación/`](reports/presentaci%C3%B3n/index.html) |
+
+### Presentación (HTML)
+
+La presentación es una página web hecha con HTML, CSS y JavaScript. Contiene simulaciones interactivas:
+
+- el Teorema del Límite Central;
+- la convergencia del error $\sigma/\sqrt N$;
+- la estimación de $\pi$ con puntos en un círculo;
+- la cobertura de los intervalos de confianza;
+- la prueba de hipótesis con peleas de la UFC.
+
+Para consultarla, abre [`reports/presentación/index.html`](reports/presentaci%C3%B3n/index.html) en un navegador. Necesita conexión a Internet para cargar las fuentes y KaTeX. Se navega con las flechas o la barra espaciadora; <kbd>F</kbd> activa la pantalla completa y <kbd>?</kbd> muestra los atajos.
+
+El PDF de `reports/entregables/` es una versión estática: cada diapositiva se capturó con las simulaciones ya ejecutadas una vez con la semilla 42, así que conserva valores fijos en lugar de las demos interactivas.
+
+### Reporte (LaTeX)
+
+El reporte está escrito en LaTeX y se compila con `pdflatex`, usando `biblatex` y `biber` para las referencias. Explica el método y resume los hallazgos de la presentación. Su código fuente está en [`reports/reporte/`](reports/reporte/):
+
+- `main.tex` contiene el preámbulo;
+- `secciones/` tiene una sección por archivo;
+- `referencias.bib` guarda la bibliografía;
+- `scripts/generar_figuras.py` regenera las figuras con la semilla 42.
+
+Para compilarlo se necesita MiKTeX o TeX Live:
+
+```powershell
+cd reports/reporte
+latexmk main.tex
+```
+
+Los detalles están en [`reports/reporte/README.md`](reports/reporte/README.md).
+
+## Aplicación Streamlit
+
 Aplicación Streamlit para comparar dos peleadores UFC y explorar qué relación tienen sus estilos observados con los resultados. La interfaz se adapta a pantallas estrechas y presenta probabilidades, antecedentes, tasas de finalización, calibración y comparación con cuotas iniciales.
 
-La presentación de cinco diapositivas está en [docs/mma-estilos-y-prediccion.pptx](docs/mma-estilos-y-prediccion.pptx). Su copia editable se puede regenerar con `pip install python-pptx` y `python docs/build_slides.py`.
+La presentación de cinco diapositivas sobre estilos y predicción está en [docs/mma-estilos-y-prediccion.pptx](docs/mma-estilos-y-prediccion.pptx). Su copia editable se puede regenerar con `pip install python-pptx` y `python docs/build_slides.py`.
 
 ## Inicio rápido con Docker
 
